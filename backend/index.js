@@ -1,20 +1,11 @@
-import express from "express";
-import cors from "cors";
+import 'C:\Users\prans\GreenVisionAI\frontend\src\index.css';
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
 
-const app = express();
-const PORT = 5000;
-
-// Middleware
-app.use(cors());
-app.use(express.json());
-
-// POST route
-app.post("/api/trees/mint", (req, res) => {
-  console.log("Request body:", req.body);
-  res.json({ message: "NFT minted successfully!", data: req.body });
-});
-
-// Start server
-app.listen(PORT, () => {
-  console.log("Server running at http://localhost:${PORT}");
-});
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
