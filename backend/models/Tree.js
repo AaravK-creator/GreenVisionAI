@@ -1,4 +1,4 @@
-// backend/models/Tree.js
+
 import mongoose from "mongoose";
 
 const treeSchema = new mongoose.Schema({
@@ -9,7 +9,7 @@ const treeSchema = new mongoose.Schema({
   carbonOffset: Number,
   imageUrl: String,
   ownerWallet: String,
-  // NFT fields
+  
   nftTokenId: String,
   nftTxHash: String,
   metadataURI: String,

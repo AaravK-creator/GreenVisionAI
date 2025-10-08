@@ -1,4 +1,4 @@
-// backend/controllers/nftController.js
+
 import Tree from "../models/Tree.js";
 import { mintTree } from "../services/blockchainService.js";
 
@@ -9,7 +9,7 @@ export const mintTreeHandler = async (req, res) => {
       return res.status(400).json({ message: "ownerWallet required (recipient address)" });
     }
 
-    // 1) create DB record
+    
     const treeDoc = new Tree({
       name,
       species,
@@ -19,14 +19,14 @@ export const mintTreeHandler = async (req, res) => {
     });
     const saved = await treeDoc.save();
 
-    // 2) create metadata URL
+    
     const backendUrl = process.env.BACKEND_URL || "http://localhost:5000";
     const tokenURI = `${backendUrl}/api/trees/${saved._id}/metadata`;
 
-    // 3) mint NFT on blockchain
+    
     const result = await mintTree(ownerWallet, tokenURI);
 
-    // 4) save NFT info in database
+    
     saved.nftTokenId = result.tokenId;
     saved.nftTxHash = result.txHash;
     saved.metadataURI = tokenURI;
@@ -39,7 +39,7 @@ export const mintTreeHandler = async (req, res) => {
   }
 };
 
-// Return metadata JSON for tokenURI
+
 export const getMetadata = async (req, res) => {
   try {
     const tree = await Tree.findById(req.params.id);

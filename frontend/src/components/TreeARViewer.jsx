@@ -4,7 +4,7 @@ function TreeARViewer() {
   const [treeData, setTreeData] = useState(null);
 
   useEffect(() => {
-    // Simulated fetch from backend/IPFS
+    
     async function fetchTreeData() {
       const res = await fetch("http://localhost:5000/api/trees/123"); 
       const data = await res.json();
@@ -12,7 +12,7 @@ function TreeARViewer() {
     }
     fetchTreeData();
 
-    // Load AR.js
+    
     const script = document.createElement("script");
     script.src = "https://cdn.jsdelivr.net/npm/ar.js@3.3.2/aframe/build/aframe-ar.js";
     script.async = true;
@@ -21,8 +21,8 @@ function TreeARViewer() {
 
   if (!treeData) return <p>Loading AR Tree...</p>;
 
-  // Dynamic attributes based on metadata
-  const scaleFactor = Math.min(1, treeData.co2_offset_kg / 20); // bigger if more CO2 captured
+  
+  const scaleFactor = Math.min(1, treeData.co2_offset_kg / 20); 
   const color =
     treeData.health === "healthy"
       ? "green"
@@ -37,9 +37,9 @@ function TreeARViewer() {
 
       <a-scene embedded arjs="trackingMethod: best; sourceType: webcam;">
         <a-marker preset="hiro">
-          {/* 3D Tree (basic cone + cylinder model instead of heavy GLTF) */}
+          
           <a-entity>
-            {/* Trunk */}
+            
             <a-cylinder
               position="0 0.5 0"
               radius="0.1"
@@ -47,7 +47,7 @@ function TreeARViewer() {
               color="#8B4513"
             ></a-cylinder>
 
-            {/* Leaves */}
+            
             <a-sphere
               position="0 1.5 0"
               radius={scaleFactor + 0.5}

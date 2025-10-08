@@ -31,7 +31,7 @@ const TreeMintForm = () => {
       setMessage(response.data.message);
       console.log("Backend response:", response.data);
 
-      // Optionally reset form
+      
       setName("");
       setSpecies("");
       setLocation("");

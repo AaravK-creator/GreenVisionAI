@@ -5,7 +5,7 @@ async function main() {
   console.log("🚀 Deploying contracts with account:", deployer.address);
 
   const TreeNFT = await hre.ethers.getContractFactory("TreeNFT");
-  const treeNFT = await TreeNFT.deploy(); // 👈 No arguments
+  const treeNFT = await TreeNFT.deploy(); 
 
   await treeNFT.waitForDeployment();
 

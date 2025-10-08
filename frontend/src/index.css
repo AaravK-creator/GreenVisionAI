@@ -1,9 +1,158 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
+/* index.css */
 body {
-  background: radial-gradient(circle at top left, #0f172a, #020617);
+  background-color: hotpink;
+}
+
+/* Reset and global styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #d9f99d, #4ade80);
+}
+
+/* Container to center everything */
+.app-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background circles */
+.bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.2;
+  animation: scaleAnim 10s infinite;
+}
+
+.bg-circle-1 {
+  width: 800px;
+  height: 800px;
+  background-color: #22c55e;
+  top: -200px;
+  left: -300px;
+}
+
+.bg-circle-2 {
+  width: 600px;
+  height: 600px;
+  background-color: #10b981;
+  bottom: -200px;
+  right: -200px;
+  animation-duration: 12s;
+}
+
+@keyframes scaleAnim {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* Main Card */
+.card {
+  z-index: 10;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 24px;
+  padding: 3rem 2rem;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem; /* space between inputs and buttons */
+}
+
+/* Card header */
+.card h1 {
+  text-align: center;
+  color: #22c55e;
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+}
+
+/* Inputs */
+input {
+  width: 80%;
+  padding: 0.75rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background-color: rgba(255,255,255,0.1);
   color: white;
-  font-family: "Poppins", sans-serif;
+}
+
+input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+/* Buttons */
+button {
+  width: 60%;
+  padding: 0.75rem;
+  border-radius: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+/* Connect Wallet Button */
+.connect-btn {
+  background-color: #22c55e;
+  color: white;
+}
+
+.connect-btn:hover {
+  background-color: #16a34a;
+}
+
+/* Mint Button */
+.mint-btn {
+  background: linear-gradient(to right, #22c55e, #10b981);
+  color: white;
+}
+
+.mint-btn:hover {
+  background: linear-gradient(to right, #16a34a, #059669);
+}
+
+/* Mint History */
+.history-card {
+  margin-top: 2rem;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 24px;
+  padding: 1.5rem;
+  max-width: 500px;
+  color: #e5e7eb;
+}
+
+.history-card h2 {
+  text-align: center;
+  color: #22c55e;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.history-item {
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
 }
