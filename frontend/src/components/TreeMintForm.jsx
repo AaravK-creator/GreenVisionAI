@@ -22,16 +22,12 @@ const TreeMintForm = () => {
 
       const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
       const walletAddress = accounts[0];
-      console.log("Connected wallet:", walletAddress);
 
       const treeData = { name, species, location, ownerWallet: walletAddress };
-
       const response = await axios.post("http://localhost:5000/api/trees/mint", treeData);
 
       setMessage(response.data.message);
-      console.log("Backend response:", response.data);
 
-      
       setName("");
       setSpecies("");
       setLocation("");
@@ -44,34 +40,17 @@ const TreeMintForm = () => {
   };
 
   return (
-    <form onSubmit={handleMint}>
-      <input
-        type="text"
-        placeholder="Tree Name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        required
-      />
-      <input
-        type="text"
-        placeholder="Species"
-        value={species}
-        onChange={(e) => setSpecies(e.target.value)}
-        required
-      />
-      <input
-        type="text"
-        placeholder="Location"
-        value={location}
-        onChange={(e) => setLocation(e.target.value)}
-        required
-      />
-      <button type="submit" disabled={loading}>
-        {loading ? "Minting..." : "Mint Tree NFT"}
-      </button>
-      {message && <p>{message}</p>}
-    </form>
+    <div className="card mint-form">
+      <h2>🌱 Mint Your Tree NFT</h2>
+      <form onSubmit={handleMint}>
+        <input type="text" placeholder="Tree Name" value={name} onChange={(e) => setName(e.target.value)} required />
+        <input type="text" placeholder="Species" value={species} onChange={(e) => setSpecies(e.target.value)} required />
+        <input type="text" placeholder="Location" value={location} onChange={(e) => setLocation(e.target.value)} required />
+        <button type="submit" className="mint-btn" disabled={loading}>{loading ? "Minting..." : "Mint Tree NFT"}</button>
+      </form>
+      {message && <p style={{ marginTop: "15px", color: "white" }}>{message}</p>}
+    </div>
   );
 };
 
-export default TreeMintForm;
+export default TreeMintForm;

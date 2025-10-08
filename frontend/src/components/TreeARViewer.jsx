@@ -4,25 +4,22 @@ function TreeARViewer() {
   const [treeData, setTreeData] = useState(null);
 
   useEffect(() => {
-    
     async function fetchTreeData() {
-      const res = await fetch("http://localhost:5000/api/trees/123"); 
+      const res = await fetch("http://localhost:5000/api/trees/123");
       const data = await res.json();
       setTreeData(data);
     }
     fetchTreeData();
 
-    
     const script = document.createElement("script");
     script.src = "https://cdn.jsdelivr.net/npm/ar.js@3.3.2/aframe/build/aframe-ar.js";
     script.async = true;
     document.body.appendChild(script);
   }, []);
 
-  if (!treeData) return <p>Loading AR Tree...</p>;
+  if (!treeData) return <p style={{ textAlign: "center", marginTop: "50px" }}>Loading AR Tree...</p>;
 
-  
-  const scaleFactor = Math.min(1, treeData.co2_offset_kg / 20); 
+  const scaleFactor = Math.min(1, treeData.co2_offset_kg / 20);
   const color =
     treeData.health === "healthy"
       ? "green"
@@ -31,34 +28,21 @@ function TreeARViewer() {
       : "yellow";
 
   return (
-    <div>
+    <div className="card ar-viewer">
       <h2>🌳 AR Digital Twin Viewer</h2>
       <p>Point your camera at the Hiro marker to see your NFT Tree!</p>
 
       <a-scene embedded arjs="trackingMethod: best; sourceType: webcam;">
         <a-marker preset="hiro">
-          
           <a-entity>
-            
-            <a-cylinder
-              position="0 0.5 0"
-              radius="0.1"
-              height="1"
-              color="#8B4513"
-            ></a-cylinder>
-
-            
-            <a-sphere
-              position="0 1.5 0"
-              radius={scaleFactor + 0.5}
-              color={color}
-            ></a-sphere>
+            <a-cylinder position="0 0.5 0" radius="0.1" height="1" color="#8B4513"></a-cylinder>
+            <a-sphere position="0 1.5 0" radius={scaleFactor + 0.5} color={color}></a-sphere>
           </a-entity>
         </a-marker>
         <a-entity camera></a-entity>
       </a-scene>
 
-      <div style={{ marginTop: "20px" }}>
+      <div className="history-card">
         <h3>{treeData.name} 🌿</h3>
         <p><b>Species:</b> {treeData.species}</p>
         <p><b>CO₂ Offset:</b> {treeData.co2_offset_kg} kg</p>

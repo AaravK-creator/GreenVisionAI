@@ -1,21 +1,21 @@
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
-import bodyParser from "body-parser";
-import treeRoutes from "./routes/treeRoutes.js";
-
-dotenv.config();
 
 const app = express();
-
 app.use(cors());
-app.use(bodyParser.json());
+app.use(express.json());
 
-app.use("/api/tree", treeRoutes);
+app.post("/api/trees/mint", (req, res) => {
+  const { name, species, location, ownerWallet } = req.body;
 
-app.get("/", (req, res) => {
-  res.send("Backend is running 🚀");
+  if (!name || !species || !location || !ownerWallet) {
+    return res.status(400).json({ error: "Missing required fields" });
+  }
+
+  res.json({
+    message: `Tree NFT minted successfully for ${name}!`,
+    data: { name, species, location, ownerWallet },
+  });
 });
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`✅ Server running on port ${PORT}`));
+app.listen(5000, () => console.log("✅ Backend running on http://localhost:5000"));

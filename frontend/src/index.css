@@ -1,20 +1,16 @@
-/* index.css */
-body {
-  background-color: hotpink;
-}
-
-/* Reset and global styles */
+/* General Reset */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Poppins', sans-serif;
 }
 
 html, body, #root {
   width: 100%;
   height: 100%;
   background: linear-gradient(135deg, #d9f99d, #4ade80);
+  color: #1a3d1a;
 }
 
 /* Container to center everything */
@@ -23,18 +19,19 @@ html, body, #root {
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: 100%;
-  position: relative;
-  overflow: hidden;
+  min-height: 100vh;
+  flex-direction: column;
+  padding: 20px;
+  gap: 20px;
 }
 
-/* Background circles */
+/* Background circles for style */
 .bg-circle {
   position: absolute;
   border-radius: 50%;
   filter: blur(80px);
   opacity: 0.2;
-  animation: scaleAnim 10s infinite;
+  z-index: 0;
 }
 
 .bg-circle-1 {
@@ -51,66 +48,81 @@ html, body, #root {
   background-color: #10b981;
   bottom: -200px;
   right: -200px;
-  animation-duration: 12s;
 }
 
-@keyframes scaleAnim {
-  0%,100% { transform: scale(1); }
-  50% { transform: scale(1.2); }
-}
-
-/* Main Card */
+/* Main Card / Section */
 .card {
   z-index: 10;
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 24px;
   padding: 3rem 2rem;
   width: 90%;
-  max-width: 500px;
+  max-width: 600px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.2);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem; /* space between inputs and buttons */
+  gap: 20px;
 }
 
 /* Card header */
-.card h1 {
+.card h1, .card h2 {
   text-align: center;
   color: #22c55e;
-  font-size: 2rem;
+  font-size: 1.8rem;
   font-weight: bold;
-  margin-bottom: 1.5rem;
 }
 
-/* Inputs */
-input {
-  width: 80%;
-  padding: 0.75rem;
-  border-radius: 16px;
-  border: 1px solid rgba(255,255,255,0.2);
-  background-color: rgba(255,255,255,0.1);
-  color: white;
+/* Navigation Buttons inside card */
+.card nav {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 10px;
 }
 
-input::placeholder {
-  color: rgba(255,255,255,0.6);
-}
-
-/* Buttons */
-button {
-  width: 60%;
-  padding: 0.75rem;
-  border-radius: 16px;
-  font-weight: 600;
-  cursor: pointer;
+.card nav button {
+  padding: 10px 20px;
+  border-radius: 12px;
   border: none;
+  cursor: pointer;
+  font-weight: 600;
+  background-color: #4caf50;
+  color: white;
   transition: all 0.3s ease;
 }
 
-/* Connect Wallet Button */
+.card nav button:hover {
+  background-color: #16a34a;
+}
+
+/* Inputs */
+input, textarea {
+  width: 80%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background-color: rgba(255,255,255,0.1);
+  color: white;
+  font-size: 1rem;
+}
+
+input::placeholder, textarea::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+/* Buttons */
+button.connect-btn, button.mint-btn, button[type="submit"] {
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
 .connect-btn {
   background-color: #22c55e;
   color: white;
@@ -120,7 +132,6 @@ button {
   background-color: #16a34a;
 }
 
-/* Mint Button */
 .mint-btn {
   background: linear-gradient(to right, #22c55e, #10b981);
   color: white;
@@ -130,29 +141,41 @@ button {
   background: linear-gradient(to right, #16a34a, #059669);
 }
 
-/* Mint History */
+/* History / Info Card */
 .history-card {
-  margin-top: 2rem;
+  margin-top: 20px;
   background: rgba(255,255,255,0.1);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(255,255,255,0.2);
   border-radius: 24px;
   padding: 1.5rem;
+  width: 100%;
   max-width: 500px;
-  color: #e5e7eb;
+  color: white;
 }
 
 .history-card h2 {
   text-align: center;
   color: #22c55e;
   font-size: 1.5rem;
-  font-weight: 600;
   margin-bottom: 1rem;
 }
 
 .history-item {
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
   padding-bottom: 0.5rem;
   margin-bottom: 0.5rem;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card {
+    padding: 2rem 1.5rem;
+    width: 95%;
+  }
+
+  input, textarea {
+    width: 90%;
+  }
 }
